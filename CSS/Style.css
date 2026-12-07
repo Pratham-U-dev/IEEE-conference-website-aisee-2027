@@ -501,10 +501,13 @@ footer {
 
 .reg-info-list li {
     margin-bottom: 15px;
-    list-style: decimal;
     color: var(--secondary-color);
     overflow-wrap: break-word;
     word-wrap: break-word;
+}
+
+ol.reg-info-list > li {
+    list-style: decimal;
 }
 
 .reg-table-wrapper {
