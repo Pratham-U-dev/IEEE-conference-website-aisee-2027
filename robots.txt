@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aisee2027.netlify.app/sitemap.xml
+Sitemap: https://sjec-aisee.netlify.app/sitemap.xml
