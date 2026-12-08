@@ -5,40 +5,389 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AISEE 2027</title>
-    <meta name="description" content="2027 International Conference on Artificial Intelligence, Smart Electronic & Energy Systems – 22-23 Jan 2027, St Joseph Engineering College, Mangaluru.">
-    <!-- Open Graph / Social Preview -->
+    <meta name="description"
+        content="2027 International Conference on Artificial Intelligence, Smart Electronic & Energy Systems – 22-23 Jan 2027, St Joseph Engineering College, Mangaluru.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://aisee2027.netlify.app/">
     <meta property="og:title" content="AISEE 2027 – International Conference on AI, Smart Electronic & Energy Systems">
-    <meta property="og:description" content="22-23 Jan 2027 | St Joseph Engineering College, Mangaluru | IEEE Xplore indexed conference.">
+    <meta property="og:description"
+        content="22-23 Jan 2027 | St Joseph Engineering College, Mangaluru | IEEE Xplore indexed conference.">
     <meta property="og:image" content="https://aisee2027.netlify.app/images/aisee-logo.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AISEE 2027 – International Conference on AI, Smart Electronic & Energy Systems">
-    <meta name="twitter:description" content="22-23 Jan 2027 | St Joseph Engineering College, Mangaluru | IEEE Xplore indexed conference.">
+    <meta name="twitter:description"
+        content="22-23 Jan 2027 | St Joseph Engineering College, Mangaluru | IEEE Xplore indexed conference.">
     <meta name="twitter:image" content="https://aisee2027.netlify.app/images/aisee-logo.png">
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/aisee-logo.png">
-    <!-- CSS -->
     <link rel="stylesheet" href="CSS/Style.css">
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ═══════════════════════════════════════════
+           HERO V2 — Exactly 100vh, no card, ICMSS style
+           ═══════════════════════════════════════════ */
+
+        /* FIX 1: height:100vh (not min-height) so section
+           never grows beyond one screen */
+        .hero-v2 {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* FIX 2: reduced top padding so content sits
+               a touch higher — 80px clears the navbar */
+            padding: 36px 20px 48px;
+            box-sizing: border-box;
+        }
+
+        /* Background photo */
+        .hero-v2-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            z-index: 0;
+            animation: heroZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.07);
+            }
+        }
+
+        /* Dark navy overlay */
+        .hero-v2-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg,
+                    rgba(10, 18, 40, 0.88) 0%,
+                    rgba(10, 25, 55, 0.82) 50%,
+                    rgba(5, 12, 30, 0.90) 100%);
+            z-index: 1;
+        }
+
+        /* Particle canvas */
+        #hero-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Content wrapper */
+        .hero-v2-inner {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeUp 0.9s ease-out both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Logo bar ── */
+        .hero-logo-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 10px 28px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hero-logo-bar img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 5px;
+            background: #fff;
+            padding: 4px 8px;
+        }
+
+        .hero-logo-sep {
+            width: 1px;
+            height: 32px;
+            background: rgba(245, 158, 11, 0.45);
+            margin: 0 18px;
+            flex-shrink: 0;
+        }
+
+
+        /* ── Main title ── */
+        .hero-v2-title {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            margin: 0 0 12px;
+            text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ── Subtitle ── */
+        .hero-v2-subtitle {
+            font-size: clamp(1rem, 2.2vw, 1.18rem);
+            font-weight: 400;
+            color: #cbd5e1;
+            line-height: 1.5;
+            max-width: 680px;
+            margin: 0 auto 20px;
+        }
+
+        /* ── Venue / meta block — stacked, centered ──
+           FIX 3: clean single definition, no duplicates    */
+        .hero-venue-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 28px;
+            font-size: 0.93rem;
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        .hero-venue-block .vm-line {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .hero-venue-block .vm-line i {
+            color: #f59e0b;
+            font-size: 0.88rem;
+        }
+
+        /* Silver Jubilee sub-line */
+        .hero-jubilee-line {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            font-style: italic;
+            margin-top: -2px;
+        }
+
+        /* ── Countdown timer ── */
+        .hero-countdown {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cd-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 84px;
+            height: 84px;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: border-color 0.3s;
+        }
+
+        .cd-block:hover {
+            border-color: rgba(245, 158, 11, 0.6);
+        }
+
+        .cd-block .cd-num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cd-block .cd-label {
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: #94a3b8;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .cd-colon {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: rgba(245, 158, 11, 0.7);
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        /* ── CTA buttons ── */
+        .hero-v2-btns {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .hvbtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 200px;
+            gap: 8px;
+            padding: 11px 26px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.22s ease;
+            border: 1.5px solid transparent;
+            letter-spacing: 0.01em;
+        }
+
+        .hvbtn-outline {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.75);
+            color: #ffffff;
+        }
+
+        .hvbtn-outline:hover {
+            background: #d97706;
+            border-color: #d97706;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ── Scroll indicator — always visible at bottom of section ── */
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.5;
+            animation: bounce 2.2s ease-in-out infinite;
+        }
+
+        .hero-scroll-hint span {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+        }
+
+        .hero-scroll-hint i {
+            color: #cbd5e1;
+            font-size: 0.82rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(6px);
+            }
+        }
+
+        /* ══ RESPONSIVE ══ */
+        @media (max-width: 640px) {
+            .hero-v2 {
+                height: auto;
+                min-height: 100vh;
+                padding: 85px 16px 72px;
+            }
+
+            .hero-logo-bar {
+                padding: 8px 14px;
+            }
+
+            .hero-logo-bar img {
+                height: 28px;
+            }
+
+            .hero-logo-sep {
+                margin: 0 10px;
+                height: 26px;
+            }
+
+            .cd-block {
+                width: 68px;
+                height: 68px;
+            }
+
+            .cd-block .cd-num {
+                font-size: 1.55rem;
+            }
+
+            .cd-colon {
+                font-size: 1.4rem;
+            }
+
+            .hero-v2-btns {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hvbtn {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- ═══ Navbar ═══ -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo">
-                <img src="images/sjec-logo.png" alt="SJEC Logo" class="logo-img">
+                <img src="logos/aisee.jpg" alt="AISEE Logo" class="logo-img" style="border-radius: 50%;">
             </a>
             <i class="fa fa-bars nav-toggle"></i>
             <ul class="nav-links">
                 <li><a href="index.html" class="active">Home</a></li>
-                <!-- REMOVED About Hyperlink -->
                 <li><a href="call_for_papers.html">Call for Papers</a></li>
                 <li><a href="speakers.html">Speakers</a></li>
                 <li><a href="committee.html">Committee</a></li>
@@ -52,47 +401,122 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <img src="images/2.jpg" alt="Conference Hero" class="hero-bg">
-        <div class="hero-content">
-            <h1>AISEE 2027</h1>
-            <h2>2027 International Conference on Artificial Intelligence, Smart Electronic & Energy Systems</h2>
-            <p style="font-size: 1.5rem; font-weight: 600; margin-top: 15px; margin-bottom: 20px;">22-23 Jan 2027</p>
-            <!-- <p>Connect. Innovate. Present. Join us for a transformative experience in engineering and technology.</p> -->
-            <div class="hero-meta">
-                <p class="hero-meta-item"><i class="fa fa-university"></i> Organized by St Joseph Engineering College, Mangaluru</p>
-                <p class="hero-meta-item"><i class="fa fa-chalkboard-teacher"></i> Presentation Mode: Offline</p>
+    <!-- ═══ Hero Section — Exactly one viewport tall ═══ -->
+    <section class="hero-v2">
+
+        <img src="images/2.jpg" alt="" class="hero-v2-bg" aria-hidden="true">
+        <div class="hero-v2-overlay" aria-hidden="true"></div>
+        <canvas id="hero-particles" aria-hidden="true"></canvas>
+
+        <div class="hero-v2-inner">
+
+            <!-- Sponsor logos -->
+            <div class="hero-logo-bar">
+                <img src="logos/aisee.jpg" alt="AISEE 2027 Logo">
+                <div class="hero-logo-sep" aria-hidden="true"></div>
+                <img src="logos/sjec.jpg" alt="SJEC Logo">
+                <div class="hero-logo-sep" aria-hidden="true"></div>
+                <img src="logos/ieee_bangalore.jpg" alt="IEEE Bangalore Section">
+                <div class="hero-logo-sep" aria-hidden="true"></div>
+                <img src="logos/ieee_mangalore.png" alt="IEEE Mangalore Subsection">
             </div>
-            <div class="hero-btn-group">
-                <!-- <a href="submissions.html" class="btn" style="order:1">Submit Paper</a> -->
-                <a href="https://drive.google.com/uc?export=download&id=18bsguPPACL65X703q4Upp6D6geqDlqPs" class="btn btn-outline" download="AISEE_Broachure_V3.pdf" style="order:2"><i class="fa fa-download"></i> Download Brochure</a>
+
+
+            <!-- Title -->
+            <h1 class="hero-v2-title">AISEE 2027</h1>
+
+            <!-- Subtitle -->
+            <p class="hero-v2-subtitle">
+                2027 International Conference on Artificial Intelligence,<br>
+                Smart Electronic &amp; Energy Systems
+            </p>
+            <p
+                style="font-size: 1.15rem; font-weight: 600; color: #f59e0b; margin: -10px auto 18px; letter-spacing: 0.03em;">
+                22-23 Jan 2027
+            </p>
+
+            <!-- Venue + Mode — stacked, clean, no duplicates -->
+            <div class="hero-venue-block">
+                <div class="vm-line">
+                    <span style="text-align: center;"><i class="fa fa-university"
+                            style="margin-right: 6px; color: #f59e0b;"></i>Organized by St Joseph Engineering College,
+                        Mangaluru</span>
+                </div>
+                <div class="hero-jubilee-line">
+                    (On the occasion of the Silver Jubilee Celebrations)
+                </div>
+                <div class="vm-line">
+                    <i class="fa fa-desktop"></i>
+                    <span>Presentation Mode: Offline</span>
+                </div>
             </div>
+
+            <!-- Countdown -->
+            <div class="hero-countdown">
+                <div class="cd-block">
+                    <span class="cd-num" id="cd-days">--</span>
+                    <span class="cd-label">Days</span>
+                </div>
+                <span class="cd-colon" aria-hidden="true">:</span>
+                <div class="cd-block">
+                    <span class="cd-num" id="cd-hours">--</span>
+                    <span class="cd-label">Hours</span>
+                </div>
+                <span class="cd-colon" aria-hidden="true">:</span>
+                <div class="cd-block">
+                    <span class="cd-num" id="cd-minutes">--</span>
+                    <span class="cd-label">Minutes</span>
+                </div>
+                <span class="cd-colon" aria-hidden="true">:</span>
+                <div class="cd-block">
+                    <span class="cd-num" id="cd-seconds">--</span>
+                    <span class="cd-label">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="hero-v2-btns">
+                <a href="https://drive.google.com/uc?export=download&id=18bsguPPACL65X703q4Upp6D6geqDlqPs"
+                    class="hvbtn hvbtn-outline" download="AISEE_Broachure_V3.pdf">
+                    <i class="fa fa-download"></i> Download Brochure
+                </a>
+                <button type="button" class="hvbtn hvbtn-outline"
+                    onclick="alert('The conference schedule will be shared later.');">
+                    <i class="fa fa-calendar-alt"></i> Schedule
+                </button>
+            </div>
+
+        </div><!-- /hero-v2-inner -->
+
+        <!-- Scroll hint — absolute so it never affects section height -->
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <span>Scroll</span>
+            <i class="fa fa-chevron-down"></i>
         </div>
+
     </section>
 
-    <!-- About Section (Merged from about.html) -->
-    <section class="section">
-        <div class="container">
-            <div class="text-content" style="text-align: justify; max-width: 900px;">
-                <h2>About the Conference</h2>
-                <p style="margin-bottom: 20px;">St Joseph Engineering College, Mangaluru is pleased to organize the First 
-                    International Conference on Artificial Intelligence, Smart Electronic & Energy Systems (AISEE 2027). 
-                    The Conference is technically co-sponsored by IEEE Bangalore Section and IEEE Mangalore Subsection</p>
+    <!-- ═══ About Section ═══ -->
+    <section class="section container">
+        <div class="reg-container" style="max-width: 1000px;">
+            <h2>About the Conference</h2>
+            <div class="text-content" style="text-align: left; max-width: 100%; line-height: 1.7;">
+                <p style="margin-bottom: 20px;">St Joseph Engineering College, Mangaluru is pleased to organize the
+                    First International Conference on Artificial Intelligence, Smart Electronic &amp; Energy Systems
+                    (AISEE 2027). The Conference is technically co-sponsored by IEEE Bangalore Section and IEEE
+                    Mangalore Subsection.</p>
 
                 <p style="margin-bottom: 20px;">The 2027 International Conference on Artificial Intelligence, Smart
-                    Electronic & Energy Systems
-                    (AISEE) is envisioned as an international forum that brings together researchers from academia and
-                    industry, practicing engineers, professionals, and students to share and discuss recent research
-                    advances, emerging technologies, and real-world applications in the areas of artificial
-                    intelligence, smart electronics, and energy systems.</p>
+                    Electronic &amp; Energy Systems (AISEE) is envisioned as an international forum that brings
+                    together researchers from academia and industry, practicing engineers, professionals, and students
+                    to share and discuss recent research advances, emerging technologies, and real-world applications
+                    in the areas of artificial intelligence, smart electronics, and energy systems.</p>
 
                 <p style="margin-bottom: 20px;">The conference will include keynote lectures by distinguished experts,
-                    technical paper presentations,
-                    and interactive technical sessions, providing opportunities for meaningful exchange of ideas,
-                    research outcomes, and best practices among participants. AISEE 2027 aims to promote
-                    interdisciplinary collaboration and contribute to the advancement of intelligent, secure, and
-                    sustainable engineering solutions.</p>
+                    technical paper presentations, and interactive technical sessions, providing opportunities for
+                    meaningful exchange of ideas, research outcomes, and best practices among participants. AISEE 2027
+                    aims to promote interdisciplinary collaboration and contribute to the advancement of intelligent,
+                    secure, and sustainable engineering solutions.</p>
 
                 <p>All accepted and presented papers will be submitted for possible inclusion in the IEEE Xplore®
                     Digital Library (Conference Record #71866) through the IEEE Conference Publications Program (CPP),
@@ -101,11 +525,10 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- ═══ Footer ═══ -->
     <footer>
         <div class="container">
             <div class="footer-grid">
-                <!-- Useful Links -->
                 <div class="footer-col">
                     <h3>Useful Links</h3>
                     <ul>
@@ -116,55 +539,123 @@
                         <li><a href="registration.html">Registration</a></li>
                         <li><a href="presentation.html">Presentation</a></li>
                         <li><a href="accommodation.html">Accommodation</a></li>
-                        <li><a href="https://drive.google.com/uc?export=download&id=18bsguPPACL65X703q4Upp6D6geqDlqPs" download="AISEE_Broachure_V3.pdf">Download Brochure</a></li>
+                        <li><a href="https://drive.google.com/uc?export=download&id=18bsguPPACL65X703q4Upp6D6geqDlqPs"
+                                download="AISEE_Broachure_V3.pdf">Download Brochure</a></li>
                     </ul>
                 </div>
 
-                <!-- Location -->
                 <div class="footer-col">
                     <h3>Location</h3>
                     <p><strong>Conference Venue</strong><br>
-                        <a href="https://maps.app.goo.gl/3f62PFBCgL2gDUsQ6">St Joseph Engineering
-                            College</a><br>
+                        <a href="https://maps.app.goo.gl/3f62PFBCgL2gDUsQ6">St Joseph Engineering College</a><br>
                         Vamanjoor, Mangaluru<br>
                         Dakshina Kannada, Karnataka - 575028, India
                     </p>
-
-
                 </div>
 
-                <!-- Travel & Explore -->
                 <div class="footer-col">
-                    <h3>Travel & Explore</h3>
+                    <h3>Travel &amp; Explore</h3>
                     <ul>
-                        <li><a href="https://www.google.com/maps/dir//St+Joseph+Engineering+College,+Vamanjoor,+Mangaluru,+Thiruvail,+Karnataka+575028/@12.9206645,74.8978821,3134m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x3ba359dfac132663:0xa7bf228838232d32!2m2!1d74.8986773!2d12.9107991?entry=ttu&g_ep=EgoyMDI2MDEyNS4wIKXMDSoASAFQAw%3D%3D"
+                        <li><a href="https://www.google.com/maps/dir//St+Joseph+Engineering+College,+Vamanjoor,+Mangaluru,+Thiruvail,+Karnataka+575028/@12.9206645,74.8978821,3134m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x3ba359dfac132663:0xa7bf228838232d32!2m2!1d74.8986773!2d12.9107991"
                                 target="_blank">Get Directions</a></li>
                         <li><a href="https://www.tripadvisor.in/Attractions-g297630-Activities-Mangalore_Dakshina_Kannada_District_Karnataka.html"
                                 target="_blank">Tourist Attractions</a></li>
-                        <li><a href="https://www.google.com/travel/search?ts=CAESCgoCCAMKAggDEAAaaApKEkYyJTB4M2JhMzU5ZGZhYzEzMjY2MzoweGE3YmYyMjg4MzgyMzJkMzI6HVN0IEpvc2VwaCBFbmdpbmVlcmluZyBDb2xsZWdlGgASGhIUCgcI6g8QARgfEgcI6g8QAhgBGAEyAhAAKgkKBToDSU5SGgA&qs=CAEyKENob1FuS2o5NFpyenZLYTlBUm9OTDJjdk1URjRPSEYzWkhsNE9CQUM4BkgAWnsIATJ3qgF0CgovbS8wMnI4bThiEAEqCiIGaG90ZWxzKAAyHxABIhvvcomK8REie2XfmYkMCvGKBaGwIVOMXFBtrQ0yNxACIjNob3RlbHMgbmVhciBzdCBqb3NlcGggZW5naW5lZXJpbmcgY29sbGVnZSBtYW5nYWxvcmU&utm_campaign=sharing&utm_medium=link_btn&utm_source=vr"
+                        <li><a href="https://www.google.com/travel/search?ts=CAESCgoCCAMKAggDEAAaaApKEkYyJTB4M2JhMzU5ZGZhYzEzMjY2MzoweGE3YmYyMjg4MzgyMzJkMzI6HVN0IEpvc2VwaCBFbmdpbmVlcmluZyBDb2xsZWdlGgASGhIUCgcI6g8QARgfEgcI6g8QAhgBGAEyAhAAKgkKBToDSU5SGgA&qs=CAEyKENob1FuS2o5NFpyenZLYTlBUm9OTDJjdk1URjRPSEYzWkhsNE9CQUM4BkgAWnsIATJ3qgF0CgovbS8wMnI4bThiEAEqCiIGaG90ZWxzKAAyHxABIhvvcomK8REie2XfmYkMCvGKBaGwIVOMXFBtrQ0yNxACIjNob3RlbHMgbmVhciBzdCBqb3NlcGggZW5naW5lZXJpbmcgY29sbGVnZSBtYW5nYWxvcmU"
                                 target="_blank">Urban Retreat Homestay</a></li>
-                        <li><a href="https://www.google.com/travel/search?ts=CAESCgoCCAMKAggDEAAaaApKEkYyJTB4M2JhMzU5ZGZhYzEzMjY2MzoweGE3YmYyMjg4MzgyMzJkMzI6HVN0IEpvc2VwaCBFbmdpbmVlcmluZyBDb2xsZWdlGgASGhIUCgcI6g8QARgfEgcI6g8QAhgBGAEyAhAAKgwKCBIBBDoDSU5SGgA&qs=CAEyJENoY0k3WVRNOV96UDZiTUhHZ3N2Wnk4eGRHaHNNM1o2YkJBQjgGSABaewgBMneqAXQKCi9tLzAycjhtOGIQASoKIgZob3RlbHMoADIfEAEiG-9yiYrxESJ7Zd-ZiQwK8YoFobAhU4xcUG2tDTI3EAIiM2hvdGVscyBuZWFyIHN0IGpvc2VwaCBlbmdpbmVlcmluZyBjb2xsZWdlIG1hbmdhbG9yZQ&utm_campaign=sharing&utm_medium=link_btn&utm_source=htls"
+                        <li><a href="https://www.google.com/travel/search?ts=CAESCgoCCAMKAggDEAAaaApKEkYyJTB4M2JhMzU5ZGZhYzEzMjY2MzoweGE3YmYyMjg4MzgyMzJkMzI6HVN0IEpvc2VwaCBFbmdpbmVlcmluZyBDb2xsZWdlGgASGhIUCgcI6g8QARgfEgcI6g8QAhgBGAEyAhAAKgwKCBIBBDoDSU5SGgA&qs=CAEyJENoY0k3WVRNOV96UDZiTUhHZ3N2Wnk4eGRHaHNNM1o2YkJBQjgGSABaewgBMneqAXQKCi9tLzAycjhtOGIQASoKIgZob3RlbHMoADIfEAEiG-9yiYrxESJ7Zd-ZiQwK8YoFobAhU4xcUG2tDTI3EAIiM2hvdGVscyBuZWFyIHN0IGpvc2VwaCBlbmdpbmVlcmluZyBjb2xsZWdlIG1hbmdhbG9yZQ"
                                 target="_blank">Goldfinch Hotel Mangaluru</a></li>
                     </ul>
                 </div>
 
-                <!-- Organizing Chairs -->
                 <div class="footer-col">
                     <h3>Organizing Chairs</h3>
                     <p><strong>Dr Harivinod N, SJEC Mangaluru</strong><br>
-                        <strong>Dr Sanath Saralaya, SJEC Mangaluru</strong></p>
+                        <strong>Dr Sanath Saralaya, SJEC Mangaluru</strong>
+                    </p>
                     <p>Mail Id: <a href="mailto:aisee@sjec.ac.in">aisee@sjec.ac.in</a></p>
                 </div>
             </div>
 
             <div class="footer-bottom">
                 <p>&copy; AISEE 2027. All Rights Reserved.</p>
-                <button id="backToTop" class="btn-top" title="Back to Top"><i class="fa fa-arrow-up"></i></button>
+                <button id="backToTop" class="btn-top" title="Back to Top">
+                    <i class="fa fa-arrow-up"></i>
+                </button>
             </div>
         </div>
     </footer>
 
     <script src="JS/main.js"></script>
+
+    <script>
+        /* ═══════════════════════════════
+           COUNTDOWN — 22 Jan 2027 09:00 IST
+           ═══════════════════════════════ */
+        (function () {
+            const target = new Date('2027-01-22T09:00:00+05:30').getTime();
+            function pad(n) { return String(n).padStart(2, '0'); }
+            function tick() {
+                const diff = target - Date.now();
+                if (diff <= 0) {
+                    ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds']
+                        .forEach(id => document.getElementById(id).textContent = '00');
+                    clearInterval(timer);
+                    return;
+                }
+                document.getElementById('cd-days').textContent = pad(Math.floor(diff / 86400000));
+                document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+                document.getElementById('cd-minutes').textContent = pad(Math.floor((diff % 3600000) / 60000));
+                document.getElementById('cd-seconds').textContent = pad(Math.floor((diff % 60000) / 1000));
+            }
+            tick();
+            var timer = setInterval(tick, 1000);
+        })();
+
+        /* ═══════════════════════════════
+           PARTICLES
+           ═══════════════════════════════ */
+        (function () {
+            const canvas = document.getElementById('hero-particles');
+            const ctx = canvas.getContext('2d');
+            let W, H, particles = [];
+
+            function resize() {
+                W = canvas.width = canvas.offsetWidth || window.innerWidth;
+                H = canvas.height = canvas.offsetHeight || window.innerHeight;
+            }
+            function rand(a, b) { return Math.random() * (b - a) + a; }
+            function spawn() {
+                particles = [];
+                const n = Math.floor((W * H) / 14000);
+                for (let i = 0; i < n; i++) {
+                    particles.push({
+                        x: rand(0, W), y: rand(0, H),
+                        r: rand(0.6, 2.0),
+                        vx: rand(-0.15, 0.15), vy: rand(-0.18, -0.06),
+                        a: rand(0.3, 0.9), da: rand(-0.002, 0.002)
+                    });
+                }
+            }
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                for (const p of particles) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+                    ctx.fill();
+                    p.x += p.vx; p.y += p.vy; p.a += p.da;
+                    if (p.a > 0.9 || p.a < 0.2) p.da *= -1;
+                    if (p.y < -4) p.y = H + 4;
+                    if (p.x < -4) p.x = W + 4;
+                    if (p.x > W + 4) p.x = -4;
+                }
+                requestAnimationFrame(draw);
+            }
+            window.addEventListener('resize', () => { resize(); spawn(); });
+            resize(); spawn(); draw();
+        })();
+    </script>
+
 </body>
 
 </html>
